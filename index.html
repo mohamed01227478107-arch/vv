@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Health Nursing Exam Details</title>
+    <style>
+        /* إعدادات الخطوط والألوان الأساسية */
+        :root {
+            --primary-gold: #FFD700;
+            --secondary-gold: #FDB931;
+            --white: #FFFFFF;
+            --text-dark: #1a1a1a;
+            --text-bold: #000000;
+            --shadow-light: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-medium: 0 8px 15px rgba(0,0,0,0.15);
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            /* خلفية متحركة: ذهبي × أبيض مائل 45 درجة */
+            background: linear-gradient(45deg, #fff 0%, var(--primary-gold) 50%, #fff 100%);
+            background-size: 200% 200%;
+            animation: gradientMove 6s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* رأس الصفحة */
+        header {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .author-name {
+            font-size: 1.5rem;
+            font-weight: 900; /* عريض جداً */
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .course-info {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .course-title {
+            font-size: 1.1rem;
+            font-weight: 800; /* عريض */
+            color: var(--text-bold);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .course-meta {
+            font-size: 1rem;
+            font-weight: 700; /* عريض */
+            color: var(--text-dark);
+        }
+
+        /* منطقة البحث */
+        .search-section {
+            width: 100%;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        #searchInput {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            background-color: var(--white);
+            box-shadow: var(--shadow-medium);
+            color: var(--text-dark);
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #searchInput:focus {
+            box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* إحصائيات */
+        .stats-container {
+            margin-bottom: 15px;
+            min-height: 30px; /* حجز مساحة لمنع القفز */
+        }
+
+        .total-students {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-bold);
+            background: rgba(255,255,255,0.8);
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: var(--shadow-light);
+        }
+
+        /* العد التنازلي */
+        .countdown-container {
+            margin-bottom: 20px;
+            display: none; /* مخفي افتراضياً */
+        }
+
+        .countdown-text {
+            font-size: 1.3rem;
+            font-weight: 900;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            box-shadow: var(--shadow-light);
+        }
+
+        .days-green {
+            background-color: #28a745;
+        }
+
+        .days-red {
+            background-color: #dc3545;
+        }
+
+        /* النتائج */
+        .results-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+            border-left: 5px solid var(--secondary-gold);
+            
+            /* الحركة: fade-in و slide-up */
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .result-value {
+            font-size: 1.4rem;
+            font-weight: 900; /* عريض جداً */
+            color: var(--text-bold);
+        }
+
+        .no-result {
+            color: #721c24;
+            font-weight: bold;
+            font-size: 1.1rem;
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        /* ملاحظة الأسماء القديمة */
+        .legend-note {
+            margin-top: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: rgba(255,255,255,0.7);
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.8;
+            border: 1px solid #ddd;
+            display: none; /* يظهر فقط عند وجود نتيجة */
+        }
+        
+        .legend-note span {
+            font-weight: 800;
+            color: #000;
+        }
+
+        /* الفوتر الثابت */
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* التجاوب */
+        @media (max-width: 600px) {
+            .author-name { font-size: 1.3rem; }
+            .course-title { font-size: 1rem; }
+            .course-meta { font-size: 0.9rem; }
+            .result-value { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="author-name">By Mohamed Salah</div>
+            <div class="course-info">
+                <span class="course-title">Community Health Nursing (theory) - (Online) | PCA321</span>
+                <span class="course-meta">الاثنين، 12 يناير 2026</span>
+            </div>
+        </header>
+
+        <section class="stats-container">
+            <div id="totalStudentsDisplay" class="total-students">إجمالي عدد الطلاب: 0</div>
+        </section>
+
+        <section class="search-section">
+            <input type="text" id="searchInput" placeholder="ابحث بالاسم الكامل أو الرقم الجامعي (ID)..." autocomplete="off">
+        </section>
+
+        <section id="countdownDisplay" class="countdown-container">
+            <div class="countdown-text" id="daysRemainingText">باقي على الامتحان: 0 أيام</div>
+        </section>
+
+        <section id="resultsContainer" class="results-container">
+            <!-- النتائج ستظهر هنا -->
+        </section>
+
+        <div id="legendNote" class="legend-note">
+            يرجى ملاحظة تعيينات القاعات الجديدة:<br>
+            <span>A &rarr; L3</span> &nbsp;|&nbsp; 
+            <span>B &rarr; L4</span> &nbsp;|&nbsp; 
+            <span>C &rarr; L2</span> &nbsp;|&nbsp; 
+            <span>D &rarr; L1A</span> &nbsp;|&nbsp; 
+            <span>E &rarr; L1B</span>
+        </div>
+    </div>
+
+    <footer>
+        Final Nursing Exams – Level3
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. تحليل البيانات (Data Extraction)
+        // ==========================================
+        // تم استخراج البيانات بدقة من النص المرفق لكل قاعة وكل طالب
+        
+        const examDetails = {
+            date: "2026-01-12",
+            startTime: "02:00 PM",
+            endTime: "03:00 PM",
+            duration: "ساعة واحدة"
+        };
+
+        // قاعدة بيانات الطلاب
+        // L2
+        const studentsL2 = [
+            { id: "223100954", name: "Ahmed Mohamed Mohamed Salaheldean Alahmdi" },
+            { id: "223100957", name: "Ahmed Tharwat Tharwat Fathy Ahmed" },
+            { id: "223100959", name: "Ahmed Yasser Yasser Ali Auf" },
+            { id: "223100961", name: "Aida Ahmed Ahmed Marwan Ahmed" },
+            { id: "223100962", name: "Alaa Aalaa Aalaa Shihatuh Hamid" },
+            { id: "223100964", name: "Alaa Waleed Ahmed Fatoh Elanany" },
+            { id: "223100965", name: "Ali Ahmed Mohamed Elsayed Ayad" },
+            { id: "223100966", name: "Ali Ali Hassan Ahmed Agena" },
+            { id: "223100967", name: "Ali Mohamed Mohamed Omar Fathallah" },
+            { id: "223100968", name: "Alshaimaa Mahdi Mahdi Abdelkhalek Ahmed" },
+            { id: "223100970", name: "Amera Mohamed Mohamed Nabil Marzouq" },
+            { id: "223100971", name: "Amira Elsayed Hassan Ibrahim Salem" },
+            { id: "223100972", name: "Amira Mohamed Saber El-Ashmawy" },
+            { id: "223100973", name: "Amr Emad Abd Elzaher Elgonamy" },
+            { id: "223100974", name: "Amr Mohamed Mohamed Diab Hassan" },
+            { id: "223100975", name: "Amr Mohamed El Sayd Mohamed" },
+            { id: "223100976", name: "Amr Salah Abdelhamed Mahmoud Khedr" },
+            { id: "223100977", name: "Areej Ahmed Mustafa Al-Sayed" },
+            { id: "223100978", name: "Ashraqat Husayn Husayn Al-Anwar" },
+            { id: "223100979", name: "Asmaa Abdel Mohamed Attia Ibrahim" },
+            { id: "223100980", name: "Atef Esam Saad Mahmoud Elgamal" },
+            { id: "223100981", name: "Aya Attia Abdelhamed Attia Attia" },
+            { id: "223100982", name: "Aya El Shahat Mohamed Shanb" },
+            { id: "223100983", name: "Aya Hmada Elshamly Yousef Kandil" },
+            { id: "223100984", name: "Aya Jamal Latif Ibrahim Daqmaq" },
+            { id: "223100985", name: "Ayman Shaban Sayed Mohamed Yassin" },
+            { id: "223100986", name: "Basant Al-Saeed Muhammad Rizk Bakri" },
+            { id: "223100988", name: "Basma Mohamed Mohamed Ibrahim Abd Khaleq Abu Zwain" },
+            { id: "223100989", name: "Basmala Sabry Mohamed Ali Mosa" },
+            { id: "223100990", name: "Dalia Yasser Yasser Ibrahim Ibrahim" },
+            { id: "223100991", name: "Doaa Sheref Soleman Salem Azam" },
+            { id: "223100992", name: "Ebrahim Esmil Mohamed Mohamed Komeh" },
+            { id: "223100993", name: "Ehab Mohamed Ehab Mohamed Elbastawesy" },
+            { id: "223100995", name: "Elsayed Abdul Ibrahim Hassanein Ashour" },
+            { id: "223100996", name: "Eman Abo Alhaytham Emam Abo Dahwa" },
+            { id: "223100997", name: "Eman Elsayed Abd-Alaal Arfa" },
+            { id: "223100998", name: "Eman Hany Hany Awad Abdullah" },
+            { id: "223101001", name: "Farha Rajab Rajab Mansour Abbas" },
+            { id: "223101005", name: "Habeba Abdelrahman Nada Ahmed Kasem" },
+            { id: "223101006", name: "Habiba Mahmoud Mohamed El Tantawy" },
+            { id: "223101007", name: "Hager Mahmoud Lotfi Mahmoud Ibrahim" },
+            { id: "223101010", name: "Hamed Ahmed Mahmoud Elmorshdy Ali" },
+            { id: "223101012", name: "Hanan Salah Mahmoud Ahmed Musa" },
+            { id: "223101013", name: "Hanan Wael Mohammed Hamad Zayed" },
+            { id: "223101014", name: "Haneen Mohamed Mohamed El Refai" },
+            { id: "223101015", name: "Hazem Hassan Hassan Ahmed Hassan" },
+            { id: "223101016", name: "Hazem Mohamed Eid Mahmoud Fayoud" },
+            { id: "223101017", name: "Hazm Mohamed Fayz Mohamed Nsrallh" },
+            { id: "223101018", name: "Heba Abdelhalim Hassan Elshih Yousef" },
+            { id: "223101019", name: "Hend Ali Sedek Ali Elngole" },
+            { id: "223101020", name: "Huda Hamed Ali Hamed Elrefaay" },
+            { id: "223101021", name: "Hussein Mohamed Mohamed Hussein Dekiesh" }
+        ];
+
+        // L3
+        const studentsL3 = [
+            { id: "223101022", name: "Ibrahim Ahmed Ahmed Mohamed Goda" },
+            { id: "223101023", name: "Ibrahim Ayman Ibrahim Abdel Fattah" },
+            { id: "223101024", name: "Ibrahim El-Sayed Metwally El-Borai" },
+            { id: "223101026", name: "Ibrahim Saper Saper Ibrahim Ghaleb" },
+            { id: "223101027", name: "Ibrahim Shalaby Sayed Hamad Mohamed" },
+            { id: "223101030", name: "Israa Adel Al -Sayed Nassef" },
+            { id: "223101031", name: "Kamal Hany Hany Kamal Elmeshad" },
+            { id: "223101033", name: "Khaled Ezzat Hassan El Sawy" },
+            { id: "223101034", name: "Khloud Helmey Mohamed Abdelhamid Ashour" },
+            { id: "223101036", name: "Mahamad Mahmoud Abdelhamid Abdelshafi Aldaihi" },
+            { id: "223101039", name: "Mahmoud Mohamed Smir Mohamed Oweda" },
+            { id: "223101040", name: "Malak Alaa Ahmed El Gamel" },
+            { id: "223101041", name: "Manar Khaled Mohamed Mohamed Atteya" },
+            { id: "223101042", name: "Mariam Eid Eid Mahmoud Ghozlan" },
+            { id: "223101043", name: "Mariam Hany Hany Wajih Mohammad" },
+            { id: "223101044", name: "Mariam Reda Reda Abdalaty Aboalmatey" },
+            { id: "223101045", name: "Mariem Mohamed Mohamed Abdalrahman Ahmed" },
+            { id: "223101046", name: "Mariem Sayed Sayed Shehatta Mahmoud" },
+            { id: "223101050", name: "Mena Allah Hassan Ali Kheer" },
+            { id: "223101051", name: "Menaaalla Ibrahim Muhammad Muhammad Bayoumi" },
+            { id: "223101052", name: "Mina Sharckawy Sharckawy Khalaf Aziz" },
+            { id: "223101053", name: "Moaz Mohamed Feutoh Elsayed Ahmed" },
+            { id: "223101056", name: "Mohamed Abd El Wahed Mohamed Mohamed Nosier" },
+            { id: "223101057", name: "Muhammad Abdel Sadiq Abdel Majid" },
+            { id: "223101058", name: "Mohamed Abdelaziz Sayed Ahmed Elatomy" },
+            { id: "223101059", name: "Mohamed Abdullah Mohamed Al Bashbishi" },
+            { id: "223101061", name: "Mohamed Ahmed Shehata Ahmed Nafeh" },
+            { id: "223101063", name: "Mohamed Amir Amir Abdelaty Awad" },
+            { id: "223101065", name: "Mohamed Atef Atef Mohamed Elghanam" },
+            { id: "223101066", name: "Mohamed Atef Elwady Mahmoud Mohamed" },
+            { id: "223101067", name: "Mohamed Ayman Ayman Sobhi Mohammed" },
+            { id: "223101068", name: "Mohamed Elsayed Elsayed Ramadan Sheref" },
+            { id: "223101072", name: "Mohamed Hassan Abd Elkaleak Eid" },
+            { id: "223101076", name: "Mohamed Nasr Saleh Abo Kashwa" },
+            { id: "223101078", name: "Mohamed Rabea Rabea Kamal Kamel" },
+            { id: "223101082", name: "Mohamed Sayed Mohamed Mahmoud Abdallah" },
+            { id: "223101084", name: "Mohammed Hesham Abd Alhadi Elsayed" },
+            { id: "223101085", name: "Mona Hafez Elsayd Hafez Fouda" },
+            { id: "223101086", name: "Mostafa Ahmed Ibrahim Abd Aljalil" },
+            { id: "223101087", name: "Mostafa Atef Atef Anter Abokhadra" },
+            { id: "223101089", name: "Mostafa Shaaban Ramadan Ibrahim Ahmed" },
+            { id: "223101091", name: "Mohammad Tamer Khalil Hussein Desouky" },
+            { id: "223101092", name: "Mustafa Abdelqader Mohamed Abdelmawla Salameh" },
+            { id: "223101095", name: "Nada Ashraf Elwahab Mohamed Elafifi" },
+            { id: "223101096", name: "Nadia Ali Ali Abdelghany Shokr" },
+            { id: "223101097", name: "Naeema Hamdy Hamdy Hamed Hanoun" },
+            { id: "223101099", name: "Nour Mohammed Mohammed Mohammed Mansour" },
+            { id: "223101100", name: "Nour Wael Mohamed Abd Elghany" },
+            { id: "223101102", name: "Nouran Ahmed Mohamed Abdullah Allam" },
+            { id: "223101103", name: "Nourhan Youssef Youssef Abdellah Abdelaty" },
+            { id: "223101104", name: "Omar Ebrahem Ebrahem Samer Amer" },
+            { id: "223101105", name: "Omar Sobhy Abdelrazek Ebrahim Taha" },
+            { id: "223101106", name: "Osama Karim Eldin Mosaad Elghandoor" },
+            { id: "223101107", name: "Rahma Ahmed Khalaf Allah Shehata Morsy" }
+        ];
+
+        // L4
+        const studentsL4 = [
+            { id: "223101108", name: "Rahma Gharib Muhammad Ahmed Hussein" },
+            { id: "223101109", name: "Rahma Saeed Saeed Abed Rabbo" },
+            { id: "223101110", name: "Rana Ahmed Sami Kotb Elsayed" },
+            { id: "223101111", name: "Rana Reda Reda Hasan Alkholy" },
+            { id: "223101114", name: "Reem Hatem Hatem Elraie Elbltagy" },
+            { id: "223101115", name: "Reem Ibrahim Al-Desouki Hawass" },
+            { id: "223101116", name: "Reham Hany Hany Alsaid Shokr" },
+            { id: "223101117", name: "Reham Khamis Eid Mohamed Khedr" },
+            { id: "223101118", name: "Rovan Ahmed Abu Zaid Ali" },
+            { id: "223101120", name: "Rushdi Mahmoud Mahmoud Rushdi Saqr" },
+            { id: "223101122", name: "Saeed Gewayed Gewayed Mohamed Elnehrawey" },
+            { id: "223101123", name: "Said Waled Waled Hassan Shahata" },
+            { id: "223101126", name: "Salwa Mohamed Omar Ali Elsndewi" },
+            { id: "223101127", name: "Sami Abdel Samiea Talaat Al-Anani" },
+            { id: "223101128", name: "Sara Othman Lotfy Mohamed Abdellatif" },
+            { id: "223101129", name: "Sarah Hamdi Fathallah Al-Nahhas" },
+            { id: "223101130", name: "Sarah Said Said Mustafa Al-Nahrawi" },
+            { id: "223101131", name: "Shahd Adel Abedelhamed Abo Elftoh" },
+            { id: "223101132", name: "Shahd Ahmed Ahmed Beder Mahmoud" },
+            { id: "223101133", name: "Shahd Ahmed Ahmed Elsayed Amin" },
+            { id: "223101134", name: "Shahd Alaa Sobhy Abdel Qader Sorour" },
+            { id: "223101136", name: "Shahd Mohamed Hussien Mohamed Ali" },
+            { id: "223101137", name: "Shahd Mohamed Metwally Ahmed Alwakil" },
+            { id: "223101140", name: "Shahenda Ramzy Ramzy Roshdy Okasha" },
+            { id: "223101141", name: "Shaima Nematallah Nasr Rajab Shehata" },
+            { id: "223101142", name: "Shehabeldin Ashraf Mohamed Mohamed Ibrahim" },
+            { id: "223101143", name: "Sherif Abdelrazek Abdelrazek Mohamed Abdelrazek" },
+            { id: "223101144", name: "Sherif Shabaan Shabaan Mohamed Ali" },
+            { id: "223101146", name: "Shorouk Mohamed Nabil Ramadan Salim" },
+            { id: "223101147", name: "Shorouk Mohamed Mohamed Said Mortada" },
+            { id: "223101148", name: "Sief Tarek Tarek Mmdouh Arfa" },
+            { id: "223101149", name: "Soad Hassan Elsaid Ahmed Sharaa" },
+            { id: "223101150", name: "Sohila Waheed Waheed Gaber Salem" },
+            { id: "223101152", name: "Tassnim Abdalnasser Albadry Hussein Osman" },
+            { id: "223101153", name: "Tawfik Fathy Fathy Tawfik Mohamed" },
+            { id: "223101154", name: "Yasmine Yousef Yousef Maghawry Ahmed" },
+            { id: "223101155", name: "Younis Shehta Abdelaziz Ibrahim Shehtua" },
+            { id: "223101157", name: "Yousef Basam Nemr Abd Elbasit" },
+            { id: "223101158", name: "Yousry Walid Walid Mohamed Youssef" },
+            { id: "223101160", name: "Youssef Hamed Abdelrazek Mohamed Khalifa" },
+            { id: "223101161", name: "Youssef Labeb Labeb Mohamed Ebrahim" },
+            { id: "223101164", name: "Youssef Yasser Yasser Nasr Ebad" },
+            { id: "223101165", name: "Zahwa Salem Salem Eid Husays" },
+            { id: "223101166", name: "Zyad Ayman Saad Abdelhalim Abdelhamid" },
+            { id: "223101167", name: "Zaynab Esmat Esmat Abdelhay Mohammed" },
+            { id: "223101168", name: "Zeyad Shehata Shehata Abdalla Yuossf" },
+            { id: "223101170", name: "Ziad Sameh Aldesouki Abu Abdullah" },
+            { id: "223101171", name: "Ziyad Zakaria Muttalib Al-Makawi" },
+            { id: "223101172", name: "Ahmed Saad Muhammad Mustafa Dabour" },
+            { id: "223101173", name: "Abdel Fattah Fattah Abdel Aziz" },
+            { id: "223101174", name: "Amal Abdel Abdel Aziz Hassan" },
+            { id: "223101177", name: "Mario Malak Malak Nabil Nashed" },
+            { id: "223101178", name: "Shahra Khaled Khaled Mohammed Ibrahim" },
+            { id: "223101180", name: "Rehab Ashraf Elsaied Ibrahim Suleiman" },
+            { id: "223101182", name: "Ahmed Saad Muhammad Al-Shahat" },
+            { id: "223101183", name: "Mohamed Ehab Ehab Syed Mohamed" },
+            { id: "223101184", name: "Aya Reda Zaki Abdel Majeed" },
+            { id: "223101185", name: "Ammar Abdel Idris Mustafa Hamida" },
+            { id: "223101187", name: "Fatma Ibrahim Sayyid Abo Saleh" },
+            { id: "223101190", name: "Janna Muhammad Ahmed Shaybah Hegazy" },
+            { id: "223101191", name: "Amira Salem Sabah Mohammed Saleem" },
+            { id: "223101192", name: "Mennatallah Muhammad Bikhatirih" },
+            { id: "223101193", name: "Samar Kamal Din Khudari Ali" },
+            { id: "223101195", name: "Ahmed Mohamed Mohamed Ahmady Ali" },
+            { id: "223101196", name: "Heba Talal Ghaffar Maligy Yahya" },
+            { id: "223101197", name: "Muhammad Hamdoun Al Karim Ali" },
+            { id: "223101422", name: "Yasser Assem Assem Abdullah Eid" },
+            { id: "223101425", name: "Khadija Ahmed Saree Jabali Sobeih" },
+            { id: "223101426", name: "Mohamed Gamal Mansour Mahmoud Mohamed" },
+            { id: "223101433", name: "Shahd Ibrahim Saad Ali Elshater" },
+            { id: "223101434", name: "Khaled Waled Waled Ali Hamood" },
+            { id: "223101435", name: "Mai Abdlnabe Abdlnabe Mohamed Mglash" }
+        ];
+
+        // L1b
+        const studentsL1b = [
+            { id: "222100913", name: "Ahmed Emad Abd Elfatah Ebrahim" },
+            { id: "222100925", name: "Ahmed Gaber Salah Alden Abdul Qadir" },
+            { id: "222100937", name: "Elsayed Reda Abdelmawgod Ahmed" },
+            { id: "222100938", name: "Mohamed Mustafa Ibrahem Mohamed Elsherbiny" },
+            { id: "222100942", name: "Haneen Ahmed Ahmed Altor" },
+            { id: "222100991", name: "Mohamed Aboalkher Riad Gaber" },
+            { id: "222100994", name: "Youssif Emad Youssif Amin Heiba" },
+            { id: "222101026", name: "Omr Abd Elkriam Fawzy Abdelkarim Nofl" },
+            { id: "223100900", name: "Abdalrazik Ali Ali Abdalrazik Almegaes" },
+            { id: "223100901", name: "Abdelaziz Bayome Bayome Abdelaziz Abdeldaym" },
+            { id: "223100903", name: "Ahmed Mahamoud Salah Mostafa Sayed Ahmed" },
+            { id: "223100905", name: "Alaa Ashraf Ashraf Salah Mohamed" },
+            { id: "223100906", name: "Fatma Hesham Abdelelah Ahmed Emran" },
+            { id: "223100907", name: "Hasnaa Gamal Ali El Sheikh" },
+            { id: "223100908", name: "Ibrahim Nazeh Nazeh Ibrahim Metwally" },
+            { id: "223100909", name: "Jihad Mahmoud Said Ali Salem" },
+            { id: "223100910", name: "Mohamed Atef Abdel Fattah Hussein" },
+            { id: "223100911", name: "Mohamed Ebrahim Ebrahim Rageb Metwaly" },
+            { id: "223100914", name: "Mostafa Taha Taha Abd Almonem" },
+            { id: "223100916", name: "Rahma Muhammad Rabie Ahmed Ali" },
+            { id: "223100918", name: "Rahma Al-Rifai Ibrahim Al-Desouki" },
+            { id: "223100921", name: "Sultan Abdul Rahim Muhammad Al-Wakil" },
+            { id: "223100923", name: "Alaa Abdelkhalek Meshref Nasralla Khamis" },
+            { id: "223100924", name: "Elsayed Elsaed Elsaed Farouk Attia" },
+            { id: "223100925", name: "Mena Muhammad Abdel Aziz Attia Muhammad" },
+            { id: "223100926", name: "Sondos Haythm Mohamad Moktar Goneme Elshekha" },
+            { id: "223100927", name: "Abanob Amil Amil Wahba Zakhary" },
+            { id: "223100931", name: "Abdelrahman Atef Atef Ramadan Elmekawy" },
+            { id: "223100933", name: "Abdul Rahman Khaled Ali Mohamed" },
+            { id: "223100937", name: "Abeer Hassn Mohamed Hassn Haraz" },
+            { id: "223100938", name: "Abullah Ragab Ragab Sharnouby Abdelsalam" },
+            { id: "223100939", name: "Ahmed Abd Al Raouf Fouad Al Awar" },
+            { id: "223100940", name: "Ahmed Abdallah Abdallah Mahmoud Abdallah" },
+            { id: "223100941", name: "Ahmed Abdallah Abdallah Mohamed Elsayed" },
+            { id: "223100943", name: "Ahmed Abdel Abdo Abu Zaid" },
+            { id: "223100944", name: "Ahmed Ali Ali Hussein Mohamed" },
+            { id: "223100945", name: "Ahmed Ali Mohamed Ali Kediha" },
+            { id: "223100946", name: "Ahmed Faheem Faheem Mohamed Faheem" },
+            { id: "223100948", name: "Ahmed Hamdy Ahmed Abo Nofal" },
+            { id: "223100950", name: "Ahmed Hesham Hesham Ali Ahmed" }
+        ];
+
+        // تجميع البيانات في مصفوفة واحدة مع تعيين القاعات
+        const allStudents = [
+            ...studentsL2.map(s => ({...s, hall: "L2"})),
+            ...studentsL3.map(s => ({...s, hall: "L3"})),
+            ...studentsL4.map(s => ({...s, hall: "L4"})),
+            ...studentsL1b.map(s => ({...s, hall: "L1b"}))
+        ];
+
+        // ==========================================
+        // 2. عناصر DOM
+        // ==========================================
+        const searchInput = document.getElementById('searchInput');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const totalStudentsDisplay = document.getElementById('totalStudentsDisplay');
+        const countdownDisplay = document.getElementById('countdownDisplay');
+        const daysRemainingText = document.getElementById('daysRemainingText');
+        const legendNote = document.getElementById('legendNote');
+
+        // ==========================================
+        // 3. التهيئة (Initialization)
+        // ==========================================
+        
+        // عرض إجمالي عدد الطلاب
+        totalStudentsDisplay.textContent = `إجمالي عدد الطلاب: ${allStudents.length}`;
+
+        // حساب وعرض الأيام المتبقية
+        function updateCountdown() {
+            const examDate = new Date(examDetails.date);
+            const today = new Date();
+            // تصفير الوقت للمقارنة الدقيقة بالأيام فقط
+            today.setHours(0, 0, 0, 0);
+            
+            // حساب الفرق بالمللي ثانية وتحويله لأيام
+            const diffTime = examDate - today;
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            // اليوم الحالي لا يُحسب كيوم متبقي، لذا إذا كان اليوم هو الامتحان (0) فالنص يناسب ذلك
+            // لكن المنطق هنا: الفرق بالأيام. 
+            
+            if (diffDays > 2) {
+                daysRemainingText.textContent = `باقي على الامتحان: ${diffDays} أيام`;
+                daysRemainingText.className = "countdown-text days-green";
+            } else {
+                if (diffDays >= 0) {
+                     daysRemainingText.textContent = diffDays === 0 ? "يوم الامتحان اليوم" : `باقي على الامتحان: ${diffDays} أيام`;
+                } else {
+                     daysRemainingText.textContent = "انتهى الامتحان";
+                }
+                daysRemainingText.className = "countdown-text days-red";
+            }
+        }
+
+        // ==========================================
+        // 4. منطق البحث (Search Logic)
+        // ==========================================
+
+        searchInput.addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            
+            // تنظيف النتائج السابقة
+            resultsContainer.innerHTML = '';
+
+            if (query === '') {
+                // مسح البحث: إظهار العدد، إخفاء النتائج والعد التنازلي والملاحظة
+                totalStudentsDisplay.style.display = 'inline-block';
+                countdownDisplay.style.display = 'none';
+                legendNote.style.display = 'none';
+                return;
+            }
+
+            // إخفاء العدد عند البحث
+            totalStudentsDisplay.style.display = 'none';
+
+            // البحث الدقيق (Exact Match)
+            const foundStudent = allStudents.find(student => 
+                student.id === query || student.name === query
+            );
+
+            if (foundStudent) {
+                // إظهار العد التنازلي والملاحظة
+                updateCountdown();
+                countdownDisplay.style.display = 'block';
+                legendNote.style.display = 'block';
+
+                // إنشاء عناصر النتائج (مربعات منفصلة)
+                createResultBox("Name", foundStudent.name);
+                createResultBox("ID", foundStudent.id);
+                createResultBox("Exam Hall", foundStudent.hall);
+                createResultBox("Start Time", examDetails.startTime);
+                createResultBox("End Time", examDetails.endTime);
+                createResultBox("Duration", examDetails.duration);
+
+            } else {
+                // عدم وجود نتائج
+                countdownDisplay.style.display = 'none';
+                legendNote.style.display = 'none';
+                const noResultDiv = document.createElement('div');
+                noResultDiv.className = 'result-box no-result';
+                noResultDiv.textContent = 'لا توجد نتائج تطابق البحث. يرجى التأكد من ID أو الاسم الكامل.';
+                resultsContainer.appendChild(noResultDiv);
+            }
+        });
+
+        function createResultBox(label, value) {
+            const box = document.createElement('div');
+            box.className = 'result-box';
+            
+            // تأخير الحركة بشكل بسيط لكل مربع لخلق تأثير متتابع
+            box.style.animationDelay = `${resultsContainer.children.length * 0.1}s`;
+
+            const labelSpan = document.createElement('span');
+            labelSpan.className = 'result-label';
+            labelSpan.textContent = label;
+
+            const valueDiv = document.createElement('div');
+            valueDiv.className = 'result-value';
+            valueDiv.textContent = value;
+
+            box.appendChild(labelSpan);
+            box.appendChild(valueDiv);
+            resultsContainer.appendChild(box);
+        }
+
+    </script>
+</body>
+</html>
